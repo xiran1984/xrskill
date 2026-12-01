@@ -1,6 +1,6 @@
 # xrskill
 
-一组帮助 Agent 处理目标拆解、行动选择和心理卡点的 Skills。
+一组给 Agent 用的 Skills，覆盖目标拆解、行动选择、心理卡点和直播切片。
 
 ## 是什么
 
@@ -9,6 +9,7 @@
 | `xr-goal` | 目标已经明确，但不知道实现条件、当前瓶颈或下一步 | `/xr-goal` |
 | `xr-survive-game` | 不知道一件事值不值得做，或能量太低、无法启动 | `/xr-survive-game` |
 | `xr-trauma-support` | 知道该做什么，却被恐惧、羞耻、无助感或旧经历形成的保护策略卡住 | `/xr-trauma-support` |
+| [`hotclip`](hotclip/SKILL.md) | 给直播回放、长视频和播客选段、加字幕并导出粗剪 | `/hotclip` 或 `$hotclip` |
 
 `xr-trauma-support` 的目的，是处理一部分行动瘫痪背后的心理原因。它采用“创伤识别—情绪宽慰—解决方法”三步对话；稳定后可接入 `xr-goal`，把恢复方向转化为安全、可执行的行动路径。
 
@@ -24,6 +25,8 @@
 ## 怎么安装
 
 下载这些 Skills：[xiran1984/xrskill](https://github.com/xiran1984/xrskill)
+
+HotClip 可从 [发布页](https://github.com/xiran1984/xrskill/releases/tag/hotclip-v0.1.0) 下载 ZIP。解压后按 [安装说明](hotclip/INSTALL.md) 配置本地运行环境。支持 Agent Skills CLI 的客户端也可用 `npx skills add xiran1984/xrskill --skill hotclip` 导入技能，再按安装说明配置依赖。
 
 ## 怎么用
 
@@ -49,11 +52,14 @@
 
 ```text
 xrskill/
+├─ hotclip/             # 直播切片与视频粗剪
 ├─ xr-goal/             # 因果条件树与执行路径
 ├─ xr-survive-game/     # 意义评估与五分钟行动导航
 └─ xr-trauma-support/   # 心理卡点、创伤初筛与自助支持
 ```
 
 ## License
+
+HotClip 剪辑引擎沿用 [AGPL-3.0-only](hotclip/engine/LICENSE)。随附字体使用 [SIL Open Font License](hotclip/engine/resources/fonts/LICENSE-SourceHanSans.txt)。
 
 请在使用或分发前确认仓库中的许可证与第三方资料许可。参考文件只保存原创转述、适用条件与安全边界，不复制受版权保护的完整材料。
