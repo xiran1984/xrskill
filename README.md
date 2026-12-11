@@ -1,12 +1,13 @@
 # xrskill
 
-一组给 Agent 用的 Skills，覆盖目标拆解、行动选择、心理卡点和直播切片。
+一组给 Agent 用的 Skills，覆盖目标拆解、问题求解、行动选择、心理卡点和直播切片。
 
 ## 是什么
 
 | Skill | 适合解决的问题 | 调用命令 |
 | --- | --- | --- |
 | `xr-goal` | 目标已经明确，但不知道实现条件、当前瓶颈或下一步 | `/xr-goal` |
+| [`xr-solve`](xr-solve/SKILL.md) | 愿望太宽泛或行动卡住，需要澄清目标、校准判断，并在今天发起低成本实验 | `/xr-solve` 或 `$xr-solve` |
 | `xr-survive-game` | 不知道一件事值不值得做，或能量太低、无法启动 | `/xr-survive-game` |
 | `xr-trauma-support` | 知道该做什么，却被恐惧、羞耻、无助感或旧经历形成的保护策略卡住 | `/xr-trauma-support` |
 | [`hotclip`](hotclip/SKILL.md) | 给直播回放、长视频和播客选段、加字幕并导出粗剪 | `/hotclip` 或 `$hotclip` |
@@ -17,6 +18,7 @@
 
 ```text
 目标明确，只缺实现路径                 → xr-goal
+目标模糊或进展卡住，想先动手验证         → xr-solve
 方向不清，不知道是否值得继续           → xr-survive-game
 知道该做什么，却因心理反应反复卡住     → xr-trauma-support
 心理卡点缓解后，需要系统行动方案       → xr-trauma-support → xr-goal
@@ -34,11 +36,12 @@ HotClip 可从 [发布页](https://github.com/xiran1984/xrskill/releases/tag/hot
 
 ```text
 /xr-goal 我想在三个月内完成一个可以公开使用的 AI 工具
+/xr-solve 我想用 AIGC 做小红书，三个月净增 1000 个粉丝，今天能先验证什么？
 /xr-survive-game 我一直在研究个人 IP，却没有实际产出，还值得继续吗？
 /xr-trauma-support 我知道应该开始，但一想到失败就会僵住并责备自己
 ```
 
-也可以直接用自然语言描述问题。部分 Agent 客户端使用 `$xr-goal`、`$xr-survive-game` 和 `$xr-trauma-support` 作为显式调用格式。
+也可以直接用自然语言描述问题。部分 Agent 客户端使用 `$xr-goal`、`$xr-solve`、`$xr-survive-game` 和 `$xr-trauma-support` 作为显式调用格式。
 
 ## 私人档案
 
@@ -54,6 +57,7 @@ HotClip 可从 [发布页](https://github.com/xiran1984/xrskill/releases/tag/hot
 xrskill/
 ├─ hotclip/             # 直播切片与视频粗剪
 ├─ xr-goal/             # 因果条件树与执行路径
+├─ xr-solve/            # 语言重构、心理去噪与最小实验
 ├─ xr-survive-game/     # 意义评估与五分钟行动导航
 └─ xr-trauma-support/   # 心理卡点、创伤初筛与自助支持
 ```
