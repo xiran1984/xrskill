@@ -1,4 +1,0 @@
-interface:
-  display_name: "HotClip"
-  short_description: "将直播回放或播客转成切片候选，支持人工审阅、动态字幕和成片质检"
-  default_prompt: "用 $hotclip 给这段直播回放转写并生成可审阅的切片候选。"
